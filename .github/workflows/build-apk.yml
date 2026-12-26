@@ -272,9 +272,17 @@ jobs:
           fi
 
           {
-            echo "## 安装命令（OpenWrt 25+）"
+            echo '## 一键安装（OpenWrt 25+）'
             echo
-            echo "上传到路由器后执行："
+            echo '```sh'
+            echo 'wget -qO- https://raw.githubusercontent.com/OpenSourceVision/luci-app-wrtbox/main/install.sh | sh'
+            echo '# 或 CDN：'
+            echo 'wget -qO- https://cdn.jsdelivr.net/gh/OpenSourceVision/luci-app-wrtbox@main/install.sh | sh'
+            echo '```'
+            echo
+            echo '## 手动安装命令（OpenWrt 25+）'
+            echo
+            echo '上传到路由器后执行：'
             echo
             echo '```sh'
             if [ -n "$MAIN_APK" ]; then
