@@ -18,7 +18,7 @@ sing-box 图形面板 · OpenWrt 25+ · 全架构通用
 
 **一键安装（OpenWrt 25+）**
 
-CDN：
+CDN（脚本与安装包都走 CDN）：
 
 ```sh
 wget -qO- https://cdn.jsdelivr.net/gh/OpenSourceVision/luci-app-wrtbox@main/install.sh | sh
@@ -27,12 +27,12 @@ wget -qO- https://cdn.jsdelivr.net/gh/OpenSourceVision/luci-app-wrtbox@main/inst
 直连：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/OpenSourceVision/luci-app-wrtbox/main/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/OpenSourceVision/luci-app-wrtbox/main/install.sh | sh -s -- --direct
 ```
 
-自动获取最新 Release 的主包与中文语言包，校验 SHA256 后安装；直连不通时自动切换加速镜像。两者均不通时给 raw 地址加 `https://ghfast.top/` 前缀，或下载脚本后执行 `sh install.sh --cdn https://ghfast.top/`。
+自动获取最新 Release 的主包与中文语言包并安装；安装包默认用 `https://ghfast.top/` 加速下载，可用 `--cdn <前缀>` 更换。
 
-支持 `-n` 演练、`--tag <tag>` 指定版本、`--direct` 仅直连、`--no-i18n` 跳过中文包，用 `sh install.sh -h` 查看全部参数。
+支持 `-n` 演练、`--tag <tag>` 指定版本、`--no-i18n` 跳过中文包，用 `sh install.sh -h` 查看全部参数。
 
 **手动安装**
 
