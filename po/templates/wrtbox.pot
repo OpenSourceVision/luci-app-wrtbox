@@ -544,3 +544,33 @@ msgstr ""
 
 msgid "unknown"
 msgstr ""
+
+msgid "No release source reachable. Check the network."
+msgstr ""
+
+msgid "No release package found for this repository yet."
+msgstr ""
+
+msgid "Install failed: no release source reachable"
+msgstr ""
+
+msgid "Install failed: release has no package"
+msgstr ""
+
+msgid "Install failed: download error"
+msgstr ""
+
+msgid "Install failed: package is not a valid apk"
+msgstr ""
+
+msgid "Install failed: apk add error"
+msgstr ""
+
+msgid "Plugin task is already running"
+msgstr ""
+
+msgid "Invalid tag format"
+msgstr ""
+
+msgid "Service is busy"
+msgstr ""

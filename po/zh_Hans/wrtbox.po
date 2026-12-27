@@ -109,7 +109,7 @@ msgid "Failed"
 msgstr "失败"
 
 msgid "Checking..."
-msgstr "查询中..."
+msgstr "检查中..."
 
 msgid "Check failed: %s"
 msgstr "检查失败：%s"
@@ -545,3 +545,33 @@ msgstr "sing-box 配置校验失败"
 
 msgid "unknown"
 msgstr "未知"
+
+msgid "No release source reachable. Check the network."
+msgstr "没有可到达的更新源，请检查网络。"
+
+msgid "No release package found for this repository yet."
+msgstr "该仓库暂未发布更新包。"
+
+msgid "Install failed: no release source reachable"
+msgstr "安装失败：没有可到达的更新源"
+
+msgid "Install failed: release has no package"
+msgstr "安装失败：该版本没有可用的安装包"
+
+msgid "Install failed: download error"
+msgstr "安装失败：下载出错"
+
+msgid "Install failed: package is not a valid apk"
+msgstr "安装失败：安装包不是有效的 apk"
+
+msgid "Install failed: apk add error"
+msgstr "安装失败：apk 安装出错"
+
+msgid "Plugin task is already running"
+msgstr "插件任务正在运行中"
+
+msgid "Invalid tag format"
+msgstr "版本标签格式无效"
+
+msgid "Service is busy"
+msgstr "服务正忙"

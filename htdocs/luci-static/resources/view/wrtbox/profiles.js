@@ -12,7 +12,7 @@ var callSaveSubSettings = rpc.declare({ object: 'luci.wrtbox', method: 'save_sub
 
 /* Same value as CSS_VERSION in overview.js: the three views share one
  * stylesheet, and a stale cached copy is the usual cause of a half-styled page. */
-var CSS_VERSION = '21';
+var CSS_VERSION = '27';
 
 function loadStylesheet() {
 	if (document.getElementById('wrtbox-theme-style')) return;

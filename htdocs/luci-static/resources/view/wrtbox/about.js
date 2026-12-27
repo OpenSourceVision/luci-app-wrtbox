@@ -9,7 +9,7 @@ var callGetTask = rpc.declare({ object: 'luci.wrtbox', method: 'get_plugin_task'
 var callInstall = rpc.declare({ object: 'luci.wrtbox', method: 'install_plugin', params: ['tag'] });
 
 /* Keep this in sync with the CSS_VERSION used by the other views. */
-var CSS_VERSION = '21';
+var CSS_VERSION = '27';
 
 function loadStylesheet() {
 	if (document.getElementById('wrtbox-theme-style')) return;
@@ -250,8 +250,8 @@ return view.extend({
 
 				if (check.installed) self.setLocalVersion(check.installed);
 
-				/* Display the package version (e.g. 261226.1300) rather than the
-				 * release tag (261226_1257) so it is comparable with Local Version. */
+				/* Prefer the package version (e.g. 261226.1300) over the
+				 * release tag so it is comparable with Local Version. */
 				var remoteVer = check.version || check.tag || '';
 
 				if (!check.has_update) {

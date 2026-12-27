@@ -7,7 +7,7 @@ var callReadEditFile = rpc.declare({ object: 'luci.wrtbox', method: 'read_edit_f
 var callWriteEditFile = rpc.declare({ object: 'luci.wrtbox', method: 'write_edit_file', params: ['key', 'content'] });
 
 /* Keep in step with CSS_VERSION in overview.js, profiles.js, log.js and about.js. */
-var CSS_VERSION = '21';
+var CSS_VERSION = '27';
 
 function loadStylesheet() {
 	if (document.getElementById('wrtbox-theme-style')) return;
