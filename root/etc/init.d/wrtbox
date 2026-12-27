@@ -27,6 +27,14 @@ rotate_core_log() {
 	return 0
 }
 
+# prepareProfile already ran `sing-box check -c` on the exact active.json now
+# on disk and recorded its signature. On a restart right after activation,
+# re-running both prepare and the config check would parse the whole config
+# twice more for no gain; the core itself still loads its config on startup.
+active_validated() {
+	ucode /usr/libexec/wrtbox/sub-manager.uc mark-check >/dev/null 2>&1
+}
+
 start_service() {
 	local active_profile fw4_auto_tun
 
@@ -44,8 +52,10 @@ start_service() {
 	fi
 
 	active_profile="$(uci -q get wrtbox.main.active_profile)"
-	if [ -n "$active_profile" ] && [ -f "/etc/wrtbox/profiles/${active_profile}.json" ]; then
-		/usr/libexec/wrtbox/sub-manager.uc prepare "$active_profile" >/dev/null 2>&1 || true
+	if ! active_validated; then
+		if [ -n "$active_profile" ] && [ -f "/etc/wrtbox/profiles/${active_profile}.json" ]; then
+			/usr/libexec/wrtbox/sub-manager.uc prepare "$active_profile" >/dev/null 2>&1 || true
+		fi
 	fi
 
 	if [ ! -s "$ACTIVE_CONF" ]; then
@@ -60,17 +70,20 @@ start_service() {
 	/usr/libexec/wrtbox/sub-manager.uc sanitize "$ACTIVE_CONF" >/dev/null 2>&1 || true
 	rotate_core_log
 
-	if ! "$CORE_PATH" check -c "$ACTIVE_CONF" >/tmp/wrtbox-check.err 2>&1; then
-		log_msg "ERROR: Active config validation failed: $(tr '\n' ' ' < /tmp/wrtbox-check.err)"
-		rm -f /tmp/wrtbox-check.err
-		if [ -s "$BACKUP_CONF" ] && "$CORE_PATH" check -c "$BACKUP_CONF" >/dev/null 2>&1; then
-			cp -f "$BACKUP_CONF" "$ACTIVE_CONF"
-			log_msg "WARN: Restored previous working configuration from backup."
-		else
-			return 1
+	if ! active_validated; then
+		if ! "$CORE_PATH" check -c "$ACTIVE_CONF" >/tmp/wrtbox-check.err 2>&1; then
+			log_msg "ERROR: Active config validation failed: $(tr '\n' ' ' < /tmp/wrtbox-check.err)"
+			rm -f /tmp/wrtbox-check.err
+			if [ -s "$BACKUP_CONF" ] && "$CORE_PATH" check -c "$BACKUP_CONF" >/dev/null 2>&1; then
+				cp -f "$BACKUP_CONF" "$ACTIVE_CONF"
+				log_msg "WARN: Restored previous working configuration from backup."
+			else
+				return 1
+			fi
 		fi
+		/usr/libexec/wrtbox/sub-manager.uc mark-write >/dev/null 2>&1 || true
+		rm -f /tmp/wrtbox-check.err
 	fi
-	rm -f /tmp/wrtbox-check.err
 
 	config_load "$PROG_NAME"
 	config_get_bool fw4_auto_tun main fw4_auto_tun 1

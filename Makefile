@@ -49,7 +49,8 @@ chmod 0755 /usr/libexec/wrtbox/core-manager.sh \
 	/usr/libexec/wrtbox/dns-upstream.sh \
 	/usr/libexec/wrtbox/cron-task.sh \
 	/usr/libexec/wrtbox/rotate-log.sh \
-	/usr/libexec/wrtbox/dep-check.sh 2>/dev/null || true
+	/usr/libexec/wrtbox/dep-check.sh \
+	/usr/libexec/wrtbox/plugin-manager.sh 2>/dev/null || true
 /bin/sh /etc/uci-defaults/99-wrtbox >/dev/null 2>&1 || true
 rm -rf /tmp/luci-indexcache /tmp/luci-modulecache/*
 /etc/init.d/rpcd reload >/dev/null 2>&1 || true
