@@ -836,8 +836,7 @@
 	padding: 6.5px 9px;
 }
 
-:is(.wrtbox-overview-page, .wrtbox-profiles-page, .wrtbox-log-page, .wrtbox-editor-page, .wrtbox-about-page) .cbi-section-node,
-:is(.wrtbox-overview-page, .wrtbox-profiles-page, .wrtbox-log-page, .wrtbox-editor-page, .wrtbox-about-page) .cbi-section-node-tabbed {
+:is(.wrtbox-overview-page, .wrtbox-profiles-page, .wrtbox-log-page, .wrtbox-editor-page, .wrtbox-about-page) .cbi-section-node {
 	padding: 0;
 	border: 0;
 	background: none;
@@ -1071,11 +1070,6 @@
 	grid-template-columns: 112px minmax(0, 1fr);
 }
 
-.wrtbox-about-version {
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-weight: 600;
-}
-
 .wrtbox-about-page .wrtbox-kv-value a {
 	overflow-wrap: anywhere;
 }
@@ -1097,8 +1091,6 @@
 	--wrtbox-syn-bool: #8a3fb0;
 	--wrtbox-syn-comment: #8a939e;
 	--wrtbox-syn-punct: #6b7480;
-	--wrtbox-syn-meta: #a23a5a;
-	--wrtbox-syn-anchor: #0f7f86;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1109,8 +1101,6 @@
 		--wrtbox-syn-bool: #c79bf2;
 		--wrtbox-syn-comment: #7d8590;
 		--wrtbox-syn-punct: #9aa4b0;
-		--wrtbox-syn-meta: #f08aa8;
-		--wrtbox-syn-anchor: #5ccfd6;
 	}
 }
 
@@ -1121,8 +1111,6 @@
 	--wrtbox-syn-bool: #c79bf2;
 	--wrtbox-syn-comment: #7d8590;
 	--wrtbox-syn-punct: #9aa4b0;
-	--wrtbox-syn-meta: #f08aa8;
-	--wrtbox-syn-anchor: #5ccfd6;
 }
 
 :is(.wrtbox-editor-page, .wrtbox-about-page) .wrtbox-editor-select {
@@ -1245,8 +1233,6 @@
 .wrtbox-editor-highlight .syn-bool { color: var(--wrtbox-syn-bool); }
 .wrtbox-editor-highlight .syn-comment { color: var(--wrtbox-syn-comment); font-style: italic; }
 .wrtbox-editor-highlight .syn-punct { color: var(--wrtbox-syn-punct); }
-.wrtbox-editor-highlight .syn-meta { color: var(--wrtbox-syn-meta); }
-.wrtbox-editor-highlight .syn-anchor { color: var(--wrtbox-syn-anchor); }
 
 /* LuCI often keeps a white table background in light themes. */
 :is(.wrtbox-overview-page, .wrtbox-profiles-page, .wrtbox-log-page, .wrtbox-editor-page, .wrtbox-about-page) .table,
@@ -1462,12 +1448,6 @@
 	cursor: pointer;
 	font-family: inherit;
 	font-size: 13.5px;
-}
-
-.wrtbox-modal .wrtbox-field-actions {
-	display: flex;
-	justify-content: flex-end;
-	margin-bottom: 7px;
 }
 
 .wrtbox-modal .wrtbox-modal-actions {

@@ -125,12 +125,6 @@ msgstr ""
 msgid "Downloading and installing the update..."
 msgstr ""
 
-msgid "Edit"
-msgstr ""
-
-msgid "Edit Profile: %s"
-msgstr ""
-
 msgid "Editor"
 msgstr ""
 
@@ -153,9 +147,6 @@ msgid "Fetching \"%s\"..."
 msgstr ""
 
 msgid "File not found"
-msgstr ""
-
-msgid "Format JSON"
 msgstr ""
 
 msgid "HTTP Port"
@@ -182,16 +173,10 @@ msgstr ""
 msgid "Invalid JSON syntax: %s"
 msgstr ""
 
-msgid "Invalid JSON: %s"
-msgstr ""
-
 msgid "Invalid content"
 msgstr ""
 
 msgid "Invalid file key"
-msgstr ""
-
-msgid "JSON Content"
 msgstr ""
 
 msgid "JSON root must be an object"
@@ -267,9 +252,6 @@ msgid "Please choose a valid daily update time."
 msgstr ""
 
 msgid "Please enter a profile name."
-msgstr ""
-
-msgid "Please upload or enter sing-box JSON content."
 msgstr ""
 
 msgid "Plugin Log"
@@ -549,21 +531,6 @@ msgid "No release source reachable. Check the network."
 msgstr ""
 
 msgid "No release package found for this repository yet."
-msgstr ""
-
-msgid "Install failed: no release source reachable"
-msgstr ""
-
-msgid "Install failed: release has no package"
-msgstr ""
-
-msgid "Install failed: download error"
-msgstr ""
-
-msgid "Install failed: package is not a valid apk"
-msgstr ""
-
-msgid "Install failed: apk add error"
 msgstr ""
 
 msgid "Plugin task is already running"

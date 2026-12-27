@@ -192,9 +192,6 @@ msgstr "激活"
 msgid "Update"
 msgstr "更新"
 
-msgid "Edit"
-msgstr "编辑"
-
 msgid "Delete"
 msgstr "删除"
 
@@ -219,17 +216,8 @@ msgstr "配置名称"
 msgid "Subscription URL"
 msgstr "订阅链接"
 
-msgid "JSON Content"
-msgstr "JSON 内容"
-
-msgid "Format JSON"
-msgstr "格式化"
-
 msgid "Add Local JSON"
 msgstr "添加本地配置"
-
-msgid "Edit Profile: %s"
-msgstr "编辑配置：%s"
 
 msgid "No profiles yet."
 msgstr "暂无配置，请上传 JSON 或添加订阅。"
@@ -282,9 +270,6 @@ msgstr "激活失败：%s"
 msgid "Save failed: %s"
 msgstr "保存失败：%s"
 
-msgid "Invalid JSON: %s"
-msgstr "JSON 格式无效：%s"
-
 msgid "Invalid JSON syntax: %s"
 msgstr "JSON 语法错误：%s"
 
@@ -293,9 +278,6 @@ msgstr "请输入配置名称。"
 
 msgid "Subscription URL must start with http:// or https://"
 msgstr "订阅链接必须以 http:// 或 https:// 开头"
-
-msgid "Please upload or enter sing-box JSON content."
-msgstr "请上传或输入 sing-box JSON 配置内容。"
 
 msgid "Running"
 msgstr "运行中"
@@ -551,21 +533,6 @@ msgstr "没有可到达的更新源，请检查网络。"
 
 msgid "No release package found for this repository yet."
 msgstr "该仓库暂未发布更新包。"
-
-msgid "Install failed: no release source reachable"
-msgstr "安装失败：没有可到达的更新源"
-
-msgid "Install failed: release has no package"
-msgstr "安装失败：该版本没有可用的安装包"
-
-msgid "Install failed: download error"
-msgstr "安装失败：下载出错"
-
-msgid "Install failed: package is not a valid apk"
-msgstr "安装失败：安装包不是有效的 apk"
-
-msgid "Install failed: apk add error"
-msgstr "安装失败：apk 安装出错"
 
 msgid "Plugin task is already running"
 msgstr "插件任务正在运行中"

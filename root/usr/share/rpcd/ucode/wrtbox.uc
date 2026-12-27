@@ -20,16 +20,12 @@ const CORE_LOG_MAX = 1048576;
 const CHECK_FILE = '/tmp/wrtbox_check.json';
 const RELEASE_CACHE = '/tmp/wrtbox_release.json';
 const RELEASE_TTL = 600;
-const PLUGIN_REPO = 'OpenSourceVision/luci-app-wrtbox';
 const PLUGIN_MANAGER = '/usr/libexec/wrtbox/plugin-manager.sh';
-const PLUGIN_MAIN_PKG = 'luci-app-wrtbox';
-const PLUGIN_I18N_PKG = 'luci-i18n-wrtbox-zh-cn';
 const PLUGIN_DIR = '/tmp/wrtbox_plugin';
 const PLUGIN_TASK_STATE = '/tmp/wrtbox_plugin_task.json';
 const PLUGIN_TASK_LOCK = '/tmp/wrtbox_plugin_task.lock';
 const PLUGIN_CHECK_FILE = '/tmp/wrtbox_plugin_check.json';
 const EDIT_TMP = '/tmp/wrtbox_edit_check.json';
-const EDITABLE_EXT = [ '.json' ];
 
 function shellQuote(s) {
 	return "'" + replace(s || '', "'", "'\\''") + "'";
@@ -495,18 +491,6 @@ function startCheck(force) {
  * one that was listed for it. Profiles are sing-box JSON documents stored at
  * /etc/wrtbox/profiles/<id>.json and announced in UCI.
  */
-function validFileName(name) {
-	return type(name) == 'string' && match(name, /^[a-zA-Z0-9_.-]{1,128}$/) != null
-		&& substr(name, 0, 1) != '.' && index(name, '..') < 0;
-}
-
-function isEditableName(name) {
-	for (let ext in EDITABLE_EXT) {
-		if (length(name) > length(ext) && substr(name, length(name) - length(ext)) == ext) return true;
-	}
-	return false;
-}
-
 function resolveEditTarget(key) {
 	if (type(key) != 'string') return null;
 	let i = index(key, ':');
@@ -899,18 +883,6 @@ return {
 						user_agent: getMainOpt(cursor, 'sub_user_agent', 'sing-box')
 					}
 				};
-			}
-		},
-
-		get_profile_content: {
-			args: { id: '' },
-			call: function(req) {
-				let id = req.args.id;
-				if (!validId(id)) return { ok: false, error: 'Invalid profile ID' };
-				let filePath = sprintf('%s/%s.json', PROFILES_DIR, id);
-				let content = fs.readfile(filePath);
-				if (content === null) return { ok: false, error: 'Profile file not found' };
-				return { ok: true, id: id, content: content };
 			}
 		},
 
