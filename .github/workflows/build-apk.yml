@@ -4,20 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       openwrt_version:
-        description: "OpenWrt 版本（如 25.12.0，留空则自动选择最新稳定版）"
+        description: "OpenWrt 版本（默认 25.12.0，可手动修改；留空则自动选择最新稳定版）"
         required: false
         type: string
-        default: ""
-      release_tag:
-        description: "Release 标签（留空则使用构建时间，格式 YYMMDD_HHMM）"
-        required: false
-        type: string
-        default: ""
+        default: "25.12.0"
       create_release:
         description: "构建完成后发布 GitHub Release"
         required: false
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -32,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install host build dependencies
         run: |
@@ -99,14 +94,14 @@ jobs:
       # SDK 压缩包只随 OpenWrt 版本变化，key 不含源码 hash，源码改动不会导致重新下载
       - name: Restore SDK archive cache
         id: cache-sdk
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: sdk.tar
           key: wrtbox-sdk-archive-v1-${{ steps.sdk.outputs.version }}-${{ runner.os }}
 
       - name: Restore build cache
         id: cache-build
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             sdk/dl
@@ -169,6 +164,7 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='.workbuddy' \
+            --exclude='.workbuddy-ai' \
             --exclude='sdk' \
             --exclude='out' \
             ../ package/luci-app-wrtbox/
@@ -187,9 +183,13 @@ jobs:
           set -euo pipefail
           cd sdk
 
-          # Pin the build timestamp once so the package version and the
-          # release tag (derived later) describe the same build.
-          echo "WRTBOX_BUILD_VERSION=$(date +%y%m%d_%H%M)" >> "$GITHUB_ENV"
+          # Pin the build timestamp once and export it to this step's `make`
+          # as well as to later steps. GITHUB_ENV only reaches subsequent
+          # steps, so writing it without exporting made `make` fall back to
+          # its own `date` and produced an APK version different from the tag.
+          WRTBOX_BUILD_VERSION="$(date +%y%m%d.%H%M)"
+          export WRTBOX_BUILD_VERSION
+          echo "WRTBOX_BUILD_VERSION=$WRTBOX_BUILD_VERSION" >> "$GITHUB_ENV"
 
           ccache --zero-stats >/dev/null 2>&1 || true
           ccache --max-size="$CCACHE_MAXSIZE"
@@ -233,16 +233,14 @@ jobs:
           ls -lh out/
 
           # The version is the build timestamp pinned when compilation started
-          # (YYMMDD_HHMM); the packaged form swaps '_' for '.' per apk grammar.
-          PKG_VER="${WRTBOX_BUILD_VERSION:-$(date +%y%m%d_%H%M)}"
-
-          REQ_TAG="${{ inputs.release_tag }}"
-          if [ -n "$REQ_TAG" ]; then
-            TAG="$REQ_TAG"
-          else
-            TAG="$PKG_VER"
+          # (YYMMDD.HHMM), identical to the version embedded in the APK.
+          PKG_VER="${WRTBOX_BUILD_VERSION:-}"
+          if [ -z "$PKG_VER" ]; then
+            echo "::error::WRTBOX_BUILD_VERSION was not passed to the build."
+            exit 1
           fi
 
+          TAG="$PKG_VER"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
           MAIN_APK="$(
@@ -271,6 +269,13 @@ jobs:
             )"
           fi
 
+          # Fail loudly instead of publishing a release whose tag/title
+          # disagrees with the packaged APK version.
+          if [ -n "$MAIN_APK" ] && [[ "$MAIN_APK" != *"${PKG_VER}.apk" ]]; then
+            echo "::error::APK version (${MAIN_APK}) does not match build version (${PKG_VER})."
+            exit 1
+          fi
+
           {
             echo '## 手动安装命令（OpenWrt 25+）'
             echo
@@ -293,7 +298,7 @@ jobs:
           } > release_body.md
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: luci-app-wrtbox-openwrt-${{ steps.sdk.outputs.version }}-apk
           path: out/*
@@ -303,11 +308,11 @@ jobs:
 
       - name: Publish GitHub Release
         if: ${{ inputs.create_release }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ steps.pkg.outputs.tag }}
-          name: "WrtBox ${{ steps.pkg.outputs.tag }} (OpenWrt ${{ steps.sdk.outputs.version }})"
+          name: "WrtBox ${{ steps.pkg.outputs.tag }}"
           body_path: release_body.md
           files: out/*.apk
           generate_release_notes: true
